@@ -1,23 +1,8 @@
 {{ $description := .Description | default .Summary | plainify | default site.Params.description }}
-{{ $ogImage := .Params.image | default "images/article-cover.svg" }}
-{{ $ogImage = strings.TrimPrefix "/" $ogImage | absURL }}
-<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
-<meta name="description" content="{{ $description }}">
-<link rel="canonical" href="{{ .Permalink }}">
-<meta property="og:locale" content="ar">
-<meta property="og:site_name" content="{{ site.Title }}">
-<meta property="og:title" content="{{ .Title }}">
-<meta property="og:description" content="{{ $description }}">
-<meta property="og:url" content="{{ .Permalink }}">
-<meta property="og:type" content="{{ if and .IsPage (or (eq .Section "errors") (eq .Section "guides")) }}article{{ else }}website{{ end }}">
-<meta property="og:image" content="{{ $ogImage }}">
-<meta property="og:image:alt" content="{{ .Params.image_alt | default (printf "FromZero — %s" .Title) }}">
-<meta name="twitter:image" content="{{ $ogImage }}">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{{ .Title }}">
-<meta name="twitter:description" content="{{ $description }}">
-{{ if and .IsPage (or (eq .Section "errors") (eq .Section "guides")) }}
-{{ $author := dict "@type" "Person" "name" site.Params.author.name "url" ("/about/" | absURL) }}
-{{ $data := dict "@context" "https://schema.org" "@type" "TechArticle" "headline" .Title "description" $description "inLanguage" "ar" "url" .Permalink "author" $author "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00") "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00") "image" $ogImage }}
-<script type="application/ld+json">{{ $data | jsonify | safeJS }}</script>
-{{ end }}
+{{ $title := cond .IsHome "من المشكلة إلى الحل | FromZero" (printf "%s | %s" .Title site.Title) }}
+{{ $ogImage := .Params.image | default "images/article-cover.svg" }}{{ $ogImage = strings.TrimPrefix "/" $ogImage | absURL }}
+<title>{{ $title }}</title><meta name="description" content="{{ $description }}"><link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:locale" content="ar"><meta property="og:site_name" content="{{ site.Title }}"><meta property="og:title" content="{{ $title }}"><meta property="og:description" content="{{ $description }}"><meta property="og:url" content="{{ .Permalink }}"><meta property="og:type" content="{{ if and .IsPage (or (eq .Section "errors") (eq .Section "guides")) }}article{{ else }}website{{ end }}"><meta property="og:image" content="{{ $ogImage }}"><meta property="og:image:alt" content="{{ .Params.image_alt | default (printf "FromZero — %s" .Title) }}">
+<meta name="twitter:image" content="{{ $ogImage }}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{{ $title }}"><meta name="twitter:description" content="{{ $description }}">
+{{ partial "seo-schema.html" . }}
+{{ if and .IsPage (or (eq .Section "errors") (eq .Section "guides")) }}{{ $author := dict "@type" "Person" "name" site.Params.author.name "url" ("/about/" | absURL) }}{{ $data := dict "@context" "https://schema.org" "@type" "TechArticle" "headline" .Title "description" $description "inLanguage" "ar" "url" .Permalink "author" $author "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00") "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00") "image" $ogImage }}<script type="application/ld+json">{{ $data | jsonify | safeJS }}</script>{{ end }}

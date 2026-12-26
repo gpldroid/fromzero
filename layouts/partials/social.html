@@ -1,0 +1,1 @@
+{{ with site.Params.social }}<nav class="social-links" aria-label="حسابات FromZero الاجتماعية">{{ range . }}{{ if and .name .url }}<a href="{{ .url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ .name }}">{{ .label | default .name }}</a>{{ end }}{{ end }}</nav>{{ end }}

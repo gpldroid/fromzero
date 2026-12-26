@@ -116,12 +116,14 @@ def main() -> int:
     if not (STATIC / "images" / "article-cover.svg").is_file():
         failures.append("static/images/article-cover.svg: required social fallback cover is missing")
 
-    base_template = ROOT / "layouts" / "_default" / "baseof.html"
-    base_markup = base_template.read_text(encoding="utf-8") if base_template.is_file() else ""
-    if "fonts.googleapis.com/css2?family=Noto+Sans+Arabic" not in base_markup:
-        failures.append("layouts/_default/baseof.html: Noto Sans Arabic font stylesheet is missing")
-    if "FromZero تطوير عماد لمراني جميع الحقوق محفوظة" not in base_markup:
-        failures.append("layouts/_default/baseof.html: exact copyright notice is missing")
+    head_template = ROOT / "layouts" / "partials" / "head.html"
+    head_markup = head_template.read_text(encoding="utf-8") if head_template.is_file() else ""
+    footer_template = ROOT / "layouts" / "partials" / "footer.html"
+    footer_markup = footer_template.read_text(encoding="utf-8") if footer_template.is_file() else ""
+    if "fonts.googleapis.com/css2?family=Noto+Sans+Arabic" not in head_markup:
+        failures.append("layouts/partials/head.html: Noto Sans Arabic font stylesheet is missing")
+    if "FromZero تطوير عماد لمراني جميع الحقوق محفوظة" not in footer_markup:
+        failures.append("layouts/partials/footer.html: exact copyright notice is missing")
 
     cover_template = ROOT / "layouts" / "partials" / "article-image.html"
     cover_markup = cover_template.read_text(encoding="utf-8") if cover_template.is_file() else ""

@@ -17,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Derive Hugo taxonomies from article metadata
+        run: python3 scripts/sync_taxonomies.py
       - name: Validate editorial metadata and local images
         run: python3 scripts/validate_content.py
       - uses: peaceiris/actions-hugo@v3
@@ -24,7 +26,8 @@ jobs:
           hugo-version: '0.145.0'
       - uses: actions/configure-pages@v5
         id: pages
-      - run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
+      - name: Build site
+        run: hugo --gc --minify --baseURL "${{ steps.pages.outputs.base_url }}/"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./public
