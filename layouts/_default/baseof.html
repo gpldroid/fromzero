@@ -28,6 +28,9 @@
 </header>
 <main class="site-main" id="main-content">{{ block "main" . }}{{ end }}</main>
 <footer class="site-footer"><div class="footer-inner"><div><a class="brand footer-brand" href="{{ site.Home.RelPermalink }}"><img src="{{ "images/fromzero-logo.svg" | relURL }}" alt="FromZero" width="160" height="39"></a><p>مرجع عربي لفهم أخطاء البرمجة وتشخيصها.</p></div><p class="footer-note">تعلم، جرّب، وتحقق من الحل.</p></div></footer>
+{{ partial "mobile-tabbar.html" . }}
+{{ partial "floating-controls.html" . }}
+<script defer src="{{ "js/site-ui.js" | relURL }}"></script>
 {{ if eq .Section "guides" }}<script defer src="{{ "js/guides.js" | relURL }}"></script>{{ end }}
 </body>
 </html>
