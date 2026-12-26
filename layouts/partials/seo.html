@@ -1,4 +1,5 @@
 {{ $description := .Description | default .Summary | plainify | default site.Params.description }}
+{{ $ogImage := .Params.image | default "/images/article-cover.svg" }}
 <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
 <meta name="description" content="{{ $description }}">
 <link rel="canonical" href="{{ .Permalink }}">
@@ -8,6 +9,9 @@
 <meta property="og:description" content="{{ $description }}">
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:type" content="{{ if and .IsPage (eq .Section "errors") }}article{{ else }}website{{ end }}">
+<meta property="og:image" content="{{ $ogImage | absURL }}">
+<meta property="og:image:alt" content="{{ .Params.image_alt | default (printf "FromZero — %s" .Title) }}">
+<meta name="twitter:image" content="{{ $ogImage | absURL }}">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="{{ .Title }}">
 <meta name="twitter:description" content="{{ $description }}">
