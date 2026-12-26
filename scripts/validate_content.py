@@ -17,7 +17,7 @@ FIELD = re.compile(
     r"^(title|summary|image|image_alt|language_stack|verified_versions|date|lastmod):\s*(.*?)\s*$",
     re.MULTILINE,
 )
-CORE_PAGES = ("about.md", "contact.md", "privacy.md", "editorial-policy.md", "verification.md")
+CORE_PAGES = ("about.md", "contact.md", "privacy.md", "terms.md", "editorial-policy.md", "verification.md")
 
 
 def unquote(value: str) -> str:
