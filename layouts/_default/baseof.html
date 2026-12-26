@@ -4,21 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080d19">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="{{ "images/favicon.svg" | relURL }}" type="image/svg+xml">
+<link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
 {{ partial "seo.html" . }}
 <link rel="stylesheet" href="{{ "css/site.css" | relURL }}">
 </head>
 <body>
+<a class="skip-link" href="#main-content">تجاوز إلى المحتوى</a>
 <header class="site-header">
-<nav aria-label="القائمة الرئيسية">
-<a class="brand" href="{{ site.Home.RelPermalink }}"><span class="brand-mark" aria-hidden="true">F</span><span>FromZero</span></a>
+<nav class="site-nav" aria-label="القائمة الرئيسية">
+<a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="FromZero - الصفحة الرئيسية"><img src="{{ "images/fromzero-logo.svg" | relURL }}" alt="FromZero" width="184" height="45"></a>
+<details class="mobile-menu">
+<summary aria-label="فتح القائمة">القائمة <span aria-hidden="true">☰</span></summary>
+<div class="nav-links">
 <a href="{{ "guides/" | relURL }}">مكتبة الحلول</a>
 <a href="{{ "categories/" | relURL }}">التصنيفات</a>
 <a href="{{ "errors/" | relURL }}">أرشيف الأخطاء</a>
 <a href="{{ "verification/" | relURL }}">منهجية التحقق</a>
+</div>
+</details>
 </nav>
 </header>
-<main class="site-main">{{ block "main" . }}{{ end }}</main>
-<footer class="site-footer"><div class="footer-inner"><div><a class="brand footer-brand" href="{{ site.Home.RelPermalink }}"><span class="brand-mark" aria-hidden="true">F</span><span>FromZero</span></a><p>مرجع عربي لفهم أخطاء البرمجة وتشخيصها.</p></div><p class="footer-note">تعلم، جرّب، وتحقق من الحل.</p></div></footer>
+<main class="site-main" id="main-content">{{ block "main" . }}{{ end }}</main>
+<footer class="site-footer"><div class="footer-inner"><div><a class="brand footer-brand" href="{{ site.Home.RelPermalink }}"><img src="{{ "images/fromzero-logo.svg" | relURL }}" alt="FromZero" width="160" height="39"></a><p>مرجع عربي لفهم أخطاء البرمجة وتشخيصها.</p></div><p class="footer-note">تعلم، جرّب، وتحقق من الحل.</p></div></footer>
 {{ if eq .Section "guides" }}<script defer src="{{ "js/guides.js" | relURL }}"></script>{{ end }}
 </body>
 </html>
