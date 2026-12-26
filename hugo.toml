@@ -3,14 +3,18 @@ title = "FromZero"
 languageCode = "ar"
 defaultContentLanguage = "ar"
 enableRobotsTXT = true
-disableKinds = ["taxonomy", "term"]
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"
 
 [markup.highlight]
   noClasses = true
   style = "github"
 
 [params]
-  description = "حلول أخطاء البرمجة والإعدادات ومقارنات الأدوات"
+  description = "من المشكلة إلى الحل — شروحات عربية منظمة لتشخيص أخطاء البرمجة والإعدادات والوصول إلى خطوات عملية."
+  defaultTheme = "dark"
 
 [params.author]
   name = "عماد لمراني"
