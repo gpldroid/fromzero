@@ -102,6 +102,20 @@ def main() -> int:
     if not (STATIC / "images" / "article-cover.svg").is_file():
         failures.append("static/images/article-cover.svg: required social fallback cover is missing")
 
+    base_template = ROOT / "layouts" / "_default" / "baseof.html"
+    base_markup = base_template.read_text(encoding="utf-8") if base_template.is_file() else ""
+    if "fonts.googleapis.com/css2?family=Noto+Sans+Arabic" not in base_markup:
+        failures.append("layouts/_default/baseof.html: Noto Sans Arabic font stylesheet is missing")
+    if "FromZero تطوير عماد لمراني جميع الحقوق محفوظة" not in base_markup:
+        failures.append("layouts/_default/baseof.html: exact copyright notice is missing")
+
+    cover_template = ROOT / "layouts" / "partials" / "article-image.html"
+    cover_markup = cover_template.read_text(encoding="utf-8") if cover_template.is_file() else ""
+    if "<foreignObject" not in cover_markup or "Noto Sans Arabic" not in cover_markup:
+        failures.append("layouts/partials/article-image.html: generated covers must use Arabic-aware wrapped typography")
+    if "textLength=" in cover_markup or "lengthAdjust=" in cover_markup:
+        failures.append("layouts/partials/article-image.html: avoid compressing Arabic cover titles horizontally")
+
     if (STATIC / "admin" / "index.html").exists() or (STATIC / "admin" / "config.yml").exists():
         failures.append("static/admin: CMS dashboard files must not be present")
 
