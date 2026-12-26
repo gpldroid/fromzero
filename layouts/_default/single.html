@@ -1,16 +1,51 @@
 {{ define "main" }}
-<article><h1>{{ .Title }}</h1>
+<nav class="breadcrumbs" aria-label="مسار التنقل">
+<a href="{{ site.Home.RelPermalink }}">الرئيسية</a><span aria-hidden="true">/</span>
+{{ if eq .Section "errors" }}<a href="{{ "errors/" | relURL }}">أرشيف الأخطاء</a><span aria-hidden="true">/</span>{{ end }}
+<span aria-current="page">{{ .Title }}</span>
+</nav>
+<article class="article-shell">
+<header class="article-header">
+{{ if eq .Section "errors" }}<p class="eyebrow">دليل تقني موثّق</p>{{ end }}
+<h1>{{ .Title }}</h1>
 {{ if eq .Section "errors" }}
-<p>تاريخ النشر: <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></p>
-{{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
-<dl>
-{{ with .Params.language_stack }}<dt>اللغة أو التقنية</dt><dd>{{ . }}</dd>{{ end }}
-{{ with .Params.error_code }}<dt>رمز الخطأ</dt><dd><code>{{ . }}</code></dd>{{ end }}
-{{ with .Params.os_or_runtime }}<dt>النظام أو بيئة التشغيل</dt><dd>{{ . }}</dd>{{ end }}
-{{ with .Params.verified_versions }}<dt>الإصدارات المختبرة</dt><dd>{{ . }}</dd>{{ end }}
+<div class="article-meta">
+<time datetime="{{ .Date.Format "2006-01-02" }}">نُشر في {{ .Date.Format "2006-01-02" }}</time>
+{{ with .Params.language_stack }}<span class="meta-pill">{{ . }}</span>{{ end }}
+</div>
+{{ with .Params.summary }}<p class="article-summary">{{ . }}</p>{{ end }}
+<dl class="article-facts">
+{{ with .Params.language_stack }}<div><dt>اللغة أو التقنية</dt><dd>{{ . }}</dd></div>{{ end }}
+{{ with .Params.error_code }}<div><dt>رمز الخطأ</dt><dd><code>{{ . }}</code></dd></div>{{ end }}
+{{ with .Params.os_or_runtime }}<div><dt>النظام أو بيئة التشغيل</dt><dd>{{ . }}</dd></div>{{ end }}
+{{ with .Params.verified_versions }}<div><dt>الإصدارات المختبرة</dt><dd>{{ . }}</dd></div>{{ end }}
 </dl>
 {{ end }}
-{{ .Content }}
-{{ if eq .Section "errors" }}<p><a href="{{ "verification/" | relURL }}">منهجية التحقق من الأكواد</a></p>{{ end }}
+</header>
+{{ if and (eq .Section "errors") .TableOfContents }}
+<aside class="article-toc" aria-label="محتويات المقال">
+<h2>محتويات المقال</h2>
+{{ .TableOfContents }}
+</aside>
+{{ end }}
+<div class="article-content">{{ .Content }}</div>
+{{ if eq .Section "errors" }}
+<footer class="article-footer">
+<a class="secondary" href="{{ "verification/" | relURL }}">منهجية التحقق من الأكواد</a>
+</footer>
+{{ end }}
 </article>
+{{ if eq .Section "errors" }}
+{{ $related := where (where site.RegularPages "Section" "errors") "Params.language_stack" .Params.language_stack }}
+{{ $related = where $related "Permalink" "ne" .Permalink }}
+{{ with first 3 $related.ByDate.Reverse }}
+<section class="section related-section"><h2>مقالات مرتبطة</h2><div class="cards">
+{{ range . }}{{ partial "guide-card.html" . }}{{ end }}
+</div></section>
+{{ end }}
+<nav class="article-pagination" aria-label="التنقل بين المقالات">
+{{ with .PrevInSection }}<a class="pagination-card" href="{{ .RelPermalink }}"><span>المقال السابق</span><strong>{{ .Title }}</strong></a>{{ end }}
+{{ with .NextInSection }}<a class="pagination-card pagination-next" href="{{ .RelPermalink }}"><span>المقال التالي</span><strong>{{ .Title }}</strong></a>{{ end }}
+</nav>
+{{ end }}
 {{ end }}
