@@ -249,3 +249,5 @@ pre code{padding:0;border:0;background:transparent;color:inherit}
 @media(max-width:900px){.home-layout{grid-template-columns:1fr}.home-sidebar{display:none}}
 @media(max-width:720px){.header-inner{min-height:68px;gap:.5rem}.site-nav{display:none}.mobile-drawer{display:block}.theme-toggle-label{display:none}.home-search-row{flex-direction:column}.home-search .primary{width:100%}.updates-ticker>span{display:none}.footer-inner{align-items:flex-start;flex-direction:column}.footer-brand-block{max-width:none}}
 @media(prefers-reduced-motion:reduce){.skip-link{transition:none}}
+
+.header-inner>.brand{margin-inline-end:auto}
