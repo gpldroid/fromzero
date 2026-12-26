@@ -1,1 +1,14 @@
-{{ $updates := where site.RegularPages "Section" "updates" }}{{ with first 1 $updates.ByDate.Reverse }}{{ range . }}<section class="updates-ticker" role="region" aria-label="تحديثات الموقع" aria-live="polite" data-updates-ticker><strong>تحديث</strong><a href="{{ .RelPermalink }}">{{ .Title }}</a><span>{{ .Summary | plainify | truncate 120 }}</span><button type="button" data-dismiss-ticker aria-label="إخفاء شريط التحديثات">×</button></section>{{ end }}{{ end }}
+{{ $updates := where site.RegularPages "Section" "updates" }}{{ with first 1 $updates.ByDate.Reverse }}{{ range . }}
+<aside class="updates-ticker" role="region" aria-label="الشريط الإخباري" data-updates-ticker>
+  <span class="ticker-label"><span class="ticker-pulse" aria-hidden="true"></span> آخر تحديث</span>
+  <div class="ticker-viewport">
+    <div class="ticker-track">
+      <a class="ticker-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+      <span class="ticker-separator" aria-hidden="true">✦</span>
+      <span class="ticker-summary">{{ .Summary | plainify | truncate 150 }}</span>
+    </div>
+  </div>
+  <a class="ticker-all" href="{{ "updates/" | relURL }}">كل الأخبار</a>
+  <button class="ticker-dismiss" type="button" data-dismiss-ticker aria-label="إخفاء الشريط الإخباري">×</button>
+</aside>
+{{ end }}{{ end }}
