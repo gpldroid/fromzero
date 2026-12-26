@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate FromZero article metadata and local image references."""
+"""Validate FromZero article metadata, author attribution, categories, and images."""
 from __future__ import annotations
 
 import re
@@ -9,12 +9,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content" / "errors"
+CATEGORIES = ROOT / "content" / "categories"
 STATIC = ROOT / "static"
+HUGO_CONFIG = ROOT / "hugo.toml"
 FRONT_MATTER = re.compile(r"\A---\s*\n(.*?)\n---\s*\n", re.DOTALL)
 FIELD = re.compile(
     r"^(title|summary|image|image_alt|language_stack|verified_versions|date|lastmod):\s*(.*?)\s*$",
     re.MULTILINE,
 )
+CORE_PAGES = ("about.md", "contact.md", "privacy.md", "editorial-policy.md", "verification.md")
 
 
 def unquote(value: str) -> str:
@@ -36,8 +39,28 @@ def main() -> int:
     failures: list[str] = []
     articles = sorted(p for p in CONTENT.glob("*.md") if p.name != "_index.md")
     if not articles:
-        print("ERROR: no article markdown files found")
-        return 1
+        failures.append("content/errors: no article markdown files found")
+
+    config = HUGO_CONFIG.read_text(encoding="utf-8") if HUGO_CONFIG.is_file() else ""
+    if not re.search(r'(?m)^\s*name\s*=\s*"عماد لمراني"\s*$', config):
+        failures.append('hugo.toml: global author must be "عماد لمراني"')
+
+    for page in CORE_PAGES:
+        if not (ROOT / "content" / page).is_file():
+            failures.append(f"content/{page}: required core page is missing")
+
+    category_files = sorted(CATEGORIES.glob("*/_index.md"))
+    if not category_files:
+        failures.append("content/categories: no category pages found")
+
+    category_stacks: set[str] = set()
+    for category_file in category_files:
+        raw = category_file.read_text(encoding="utf-8")
+        match = re.search(r"(?m)^stacks:\s*\[([^\]]*)\]\s*$", raw)
+        if not match:
+            failures.append(f"{category_file.relative_to(ROOT)}: missing stacks list")
+            continue
+        category_stacks.update(re.findall(r"""["']([^"']+)["']""", match.group(1)))
 
     for article in articles:
         relative = article.relative_to(ROOT)
@@ -57,6 +80,10 @@ def main() -> int:
             if value and not valid_date(value):
                 failures.append(f"{relative}: {key} must be a valid ISO date")
 
+        stack = metadata.get("language_stack", "")
+        if stack and stack not in category_stacks:
+            failures.append(f"{relative}: language_stack '{stack}' is not assigned to any category")
+
         image = metadata.get("image", "").strip()
         if image:
             if image.startswith(("http://", "https://", "//")):
@@ -69,20 +96,24 @@ def main() -> int:
                     target = STATIC / normalized
                     if not target.is_file():
                         failures.append(f"{relative}: image file not found: {image}")
-
             if not metadata.get("image_alt"):
                 failures.append(f"{relative}: custom image requires image_alt")
 
-    fallback = STATIC / "images" / "article-cover.svg"
-    if not fallback.is_file():
-        failures.append("static/images/article-cover.svg: required fallback cover is missing")
+    if not (STATIC / "images" / "article-cover.svg").is_file():
+        failures.append("static/images/article-cover.svg: required social fallback cover is missing")
+
+    if (STATIC / "admin" / "index.html").exists() or (STATIC / "admin" / "config.yml").exists():
+        failures.append("static/admin: CMS dashboard files must not be present")
 
     if failures:
         print("\n".join(f"FAIL: {item}" for item in failures))
         print(f"\n{len(failures)} validation error(s) across {len(articles)} article(s).")
         return 1
 
-    print(f"Content validation passed: {len(articles)} articles; dates, local image paths, alt text, and fallback cover are valid.")
+    print(
+        f"Content validation passed: {len(articles)} articles, {len(category_files)} categories, "
+        "author attribution, core pages, dates, and local image paths."
+    )
     return 0
 
 
