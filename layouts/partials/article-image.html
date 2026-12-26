@@ -1,0 +1,6 @@
+{{- $image := .Params.image | default "/images/article-cover.svg" -}}
+{{- $alt := .Params.image_alt | default (printf "غلاف مقال: %s" .Title) -}}
+<figure class="article-visual">
+  <img src="{{ $image | relURL }}" alt="{{ $alt }}" width="1200" height="630" loading="{{ if .IsHome }}eager{{ else }}lazy{{ end }}" decoding="async">
+  {{ with .Params.image_caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>
