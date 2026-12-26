@@ -5,8 +5,8 @@
   "dir": "rtl",
   "start_url": "/fromzero/",
   "display": "standalone",
-  "background_color": "#080d19",
-  "theme_color": "#080d19",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
   "icons": [
     {
       "src": "/fromzero/images/favicon.svg",
