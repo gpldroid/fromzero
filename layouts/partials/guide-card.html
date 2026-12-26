@@ -1,4 +1,5 @@
 <article class="guide-card" data-guide>
+<a class="card-image-link" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">{{ partial "article-image.html" . }}</a>
 {{ with .Params.language_stack }}<p class="tag">{{ . }}</p>{{ end }}
 <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
 {{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
