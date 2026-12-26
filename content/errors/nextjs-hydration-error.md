@@ -7,7 +7,7 @@ error_code: "Hydration failed"
 os_or_runtime: "Next.js / React"
 verified_versions: "لم يسجل إصدار مختبر بعد؛ يلزم التحقق قبل النشر"
 summary: "تحدث مشكلة hydration عندما يختلف HTML الذي أرسله الخادم عن أول عرض للواجهة في المتصفح."
-draft: true
+draft: false
 ---
 
 ## وصف المشكلة

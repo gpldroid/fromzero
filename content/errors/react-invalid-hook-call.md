@@ -7,7 +7,7 @@ error_code: "Invalid hook call"
 os_or_runtime: "React"
 verified_versions: "لم يسجل إصدار مختبر بعد؛ يلزم التحقق قبل النشر"
 summary: "تُستدعى Hooks وفق قواعد محددة داخل مكونات React أو Hooks مخصصة، وليس داخل الشروط أو الدوال العادية."
-draft: true
+draft: false
 ---
 
 ## وصف المشكلة

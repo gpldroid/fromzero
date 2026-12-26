@@ -7,7 +7,7 @@ error_code: "ERR_MODULE_NOT_FOUND"
 os_or_runtime: "Node.js / JavaScript runtime حسب سياق المقال"
 verified_versions: "لم يُسجل إصدار مختبر بعد؛ يلزم التحقق اليدوي قبل النشر"
 summary: "تشخيص تعذر Node.js عن العثور على حزمة أو ملف مع التحقق من التثبيت والمسارات والامتدادات وحالة الأحرف."
-draft: true
+draft: false
 ---
 
 ## ما معنى الخطأ؟
