@@ -7,7 +7,7 @@ error_code: "TypeError: fetch failed"
 os_or_runtime: "Node.js"
 verified_versions: "لم يسجل إصدار مختبر بعد؛ يلزم التحقق قبل النشر"
 summary: "قد يفشل الطلب قبل وصول استجابة HTTP بسبب مشكلة اتصال أو DNS أو TLS. افحص السبب المتداخل بدل الاكتفاء برسالة fetch."
-draft: true
+draft: false
 ---
 
 ## وصف المشكلة

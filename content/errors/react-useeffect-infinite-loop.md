@@ -7,7 +7,7 @@ error_code: "useEffect infinite loop"
 os_or_runtime: "React"
 verified_versions: "لم يسجل إصدار مختبر بعد؛ يلزم التحقق قبل النشر"
 summary: "تتكرر التأثيرات إذا حدّثت حالة تؤثر بدورها على قائمة الاعتماديات في كل دورة."
-draft: true
+draft: false
 ---
 
 ## وصف المشكلة

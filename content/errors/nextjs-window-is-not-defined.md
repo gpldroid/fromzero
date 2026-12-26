@@ -7,7 +7,7 @@ error_code: "ReferenceError: window is not defined"
 os_or_runtime: "Next.js / React"
 verified_versions: "لم يسجل إصدار مختبر بعد؛ يلزم التحقق قبل النشر"
 summary: "لا تتوفر window أثناء تنفيذ الكود على الخادم. وحتى مكونات العميل قد تُعرض مبدئيًا على الخادم."
-draft: true
+draft: false
 ---
 
 ## وصف المشكلة

@@ -7,7 +7,7 @@ error_code: "EADDRINUSE"
 os_or_runtime: "Node.js / JavaScript runtime حسب سياق المقال"
 verified_versions: "لم يُسجل إصدار مختبر بعد؛ يلزم التحقق اليدوي قبل النشر"
 summary: "تشخيص تعارض المنفذ ومعرفة العملية التي تستخدمه وإيقافها بأمان أو اختيار منفذ آخر."
-draft: true
+draft: false
 ---
 
 ## ماذا يعني EADDRINUSE؟

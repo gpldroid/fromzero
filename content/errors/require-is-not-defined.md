@@ -1,13 +1,13 @@
 ---
 title: "حل مشكلة require is not defined في JavaScript وNode.js"
-date: 2026-12-28
-lastmod: 2026-12-28
+date: 2026-12-26
+lastmod: 2026-12-26
 language_stack: "JavaScript / Node.js"
 error_code: "ReferenceError: require is not defined"
 os_or_runtime: "Node.js / JavaScript runtime حسب سياق المقال"
 verified_versions: "لم يُسجل إصدار مختبر بعد؛ يلزم التحقق اليدوي قبل النشر"
 summary: "شرح الفرق بين CommonJS وES Modules وإصلاح require is not defined وفق بيئة التشغيل ونوع الملف."
-draft: true
+draft: false
 ---
 
 ## لماذا يظهر الخطأ؟

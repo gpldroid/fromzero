@@ -7,7 +7,7 @@ error_code: "RangeError: Maximum call stack size exceeded"
 os_or_runtime: "JavaScript"
 verified_versions: "لم يسجل إصدار مختبر بعد؛ يلزم التحقق قبل النشر"
 summary: "تتجاوز الاستدعاءات المتداخلة سعة مكدس التنفيذ، وغالبًا يحدث ذلك بسبب استدعاء ذاتي بلا شرط توقف."
-draft: true
+draft: false
 ---
 
 ## وصف المشكلة

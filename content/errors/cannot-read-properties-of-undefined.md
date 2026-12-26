@@ -7,7 +7,7 @@ error_code: "TypeError: Cannot read properties of undefined"
 os_or_runtime: "Node.js / JavaScript runtime حسب سياق المقال"
 verified_versions: "لم يُسجل إصدار مختبر بعد؛ يلزم التحقق اليدوي قبل النشر"
 summary: "دليل تشخيصي لخطأ قراءة خاصية من undefined مع فحص مصدر البيانات والمعالجة الصحيحة للقيم الغائبة."
-draft: true
+draft: false
 ---
 
 ## معنى الخطأ

@@ -7,7 +7,7 @@ error_code: "npm ERR! ERESOLVE unable to resolve dependency tree"
 os_or_runtime: "Node.js / JavaScript runtime حسب سياق المقال"
 verified_versions: "لم يُسجل إصدار مختبر بعد؛ يلزم التحقق اليدوي قبل النشر"
 summary: "شرح قراءة تعارض peerDependencies واختيار إصدار متوافق بدل تجاوز فحص التبعيات دون فهم."
-draft: true
+draft: false
 ---
 
 ## ماذا يعني ERESOLVE؟

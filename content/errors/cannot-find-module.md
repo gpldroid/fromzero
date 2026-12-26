@@ -7,7 +7,7 @@ error_code: "MODULE_NOT_FOUND"
 os_or_runtime: "Node.js / CommonJS"
 verified_versions: "لم يسجل إصدار مختبر بعد؛ يلزم التحقق قبل النشر"
 summary: "يفشل تحميل وحدة عندما لا يستطيع Node.js حل اسمها أو مسارها من موقع الملف الذي يستوردها."
-draft: true
+draft: false
 ---
 
 ## وصف المشكلة

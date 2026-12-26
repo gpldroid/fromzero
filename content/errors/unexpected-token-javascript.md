@@ -7,7 +7,7 @@ error_code: "SyntaxError: Unexpected token"
 os_or_runtime: "Node.js / JavaScript runtime حسب سياق المقال"
 verified_versions: "لم يُسجل إصدار مختبر بعد؛ يلزم التحقق اليدوي قبل النشر"
 summary: "تشخيص الرمز غير المتوقع في JavaScript والتمييز بين أخطاء الصياغة وJSON واستجابات HTML."
-draft: true
+draft: false
 ---
 
 ## ماذا تعني الرسالة؟

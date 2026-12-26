@@ -7,7 +7,7 @@ error_code: "SyntaxError: Cannot use import statement outside a module"
 os_or_runtime: "Node.js / JavaScript runtime حسب سياق المقال"
 verified_versions: "لم يُسجل إصدار مختبر بعد؛ يلزم التحقق اليدوي قبل النشر"
 summary: "خطوات تحديد سبب تفسير ملف JavaScript كـ CommonJS بدل ES Module وضبط package.json والامتدادات."
-draft: true
+draft: false
 ---
 
 ## معنى الرسالة
