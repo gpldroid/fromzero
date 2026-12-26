@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  pull_request:
+    branches: [main]
 permissions:
   contents: read
   pages: write
@@ -15,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate editorial metadata and local images
+        run: python3 scripts/validate_content.py
       - uses: peaceiris/actions-hugo@v3
         with:
           hugo-version: '0.145.0'
@@ -25,6 +29,7 @@ jobs:
         with:
           path: ./public
   deploy:
+    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     environment:
