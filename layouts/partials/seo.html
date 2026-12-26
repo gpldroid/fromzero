@@ -9,14 +9,14 @@
 <meta property="og:title" content="{{ .Title }}">
 <meta property="og:description" content="{{ $description }}">
 <meta property="og:url" content="{{ .Permalink }}">
-<meta property="og:type" content="{{ if and .IsPage (eq .Section "errors") }}article{{ else }}website{{ end }}">
+<meta property="og:type" content="{{ if and .IsPage (or (eq .Section "errors") (eq .Section "guides")) }}article{{ else }}website{{ end }}">
 <meta property="og:image" content="{{ $ogImage }}">
 <meta property="og:image:alt" content="{{ .Params.image_alt | default (printf "FromZero — %s" .Title) }}">
 <meta name="twitter:image" content="{{ $ogImage }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ .Title }}">
 <meta name="twitter:description" content="{{ $description }}">
-{{ if and .IsPage (eq .Section "errors") }}
+{{ if and .IsPage (or (eq .Section "errors") (eq .Section "guides")) }}
 {{ $author := dict "@type" "Person" "name" site.Params.author.name "url" ("/about/" | absURL) }}
 {{ $data := dict "@context" "https://schema.org" "@type" "TechArticle" "headline" .Title "description" $description "inLanguage" "ar" "url" .Permalink "author" $author "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00") "dateModified" (.Lastmod.Format "2006-01-02T15:04:05Z07:00") "image" $ogImage }}
 <script type="application/ld+json">{{ $data | jsonify | safeJS }}</script>
