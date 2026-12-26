@@ -133,7 +133,7 @@ pre code{padding:0;border:0;background:transparent;color:inherit}
 .mobile-tabbar{display:none}
 .scroll-controls{position:fixed;z-index:35;inset-inline-end:max(1rem,env(safe-area-inset-right));bottom:1.25rem;display:flex;flex-direction:column;gap:.55rem}
 .scroll-control{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line-strong);border-radius:14px;background:rgba(12,22,40,.9);color:var(--ink);font-size:1.3rem;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.24);backdrop-filter:blur(16px);cursor:pointer}
-@media(max-width:720px){
+@media(min-width:721px){.mobile-menu{display:contents}.mobile-menu summary{display:none}.nav-links{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:.15rem}.nav-links a{padding:.5rem .6rem;font-size:.88rem}}\n@media(max-width:720px){
  .site-nav{min-height:68px;flex-wrap:nowrap;gap:.5rem}
  .site-nav .brand img{width:158px}
  .mobile-menu summary{display:flex;align-items:center;gap:.5rem}
