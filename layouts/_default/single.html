@@ -38,7 +38,8 @@
 {{ if eq .Section "errors" }}
 {{ $related := where (where site.RegularPages "Section" "errors") "Params.language_stack" .Params.language_stack }}
 {{ $related = where $related "Permalink" "ne" .Permalink }}
-{{ with first 3 $related.ByDate.Reverse }}
+{{ $related = sort $related "Date" "desc" }}
+{{ with first 3 $related }}
 <section class="section related-section"><h2>مقالات مرتبطة</h2><div class="cards">
 {{ range . }}{{ partial "guide-card.html" . }}{{ end }}
 </div></section>
