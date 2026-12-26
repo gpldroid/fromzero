@@ -1,0 +1,14 @@
+{{ define "main" }}
+<section class="section"><h1>{{ .Title }}</h1>
+<p>ابحث في حلول الأخطاء أو تصفح جميع المقالات المنشورة.</p>
+<div class="search-panel" id="guide-search" hidden>
+<label for="guide-query">البحث في الحلول</label>
+<input type="search" id="guide-query" placeholder="اسم الخطأ أو التقنية" autocomplete="off">
+<p id="guide-count" role="status" aria-live="polite"></p>
+</div>
+<div class="cards" id="guide-list">
+{{ range (where (where site.RegularPages "Section" "errors") "Draft" false).ByDate.Reverse }}
+{{ partial "guide-card.html" . }}
+{{ end }}</div>
+<p id="guide-empty" hidden>لا توجد نتائج مطابقة. جرّب كلمة أخرى.</p>
+</section>{{ end }}

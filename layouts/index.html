@@ -1,4 +1,12 @@
 {{ define "main" }}
-<h1>حلول أخطاء البرمجة والإعدادات</h1>
-{{ partial "errors-list.html" . }}
+<section class="hero">
+<p class="eyebrow">مكتبة المطور العربي · FromZero</p>
+<h1>حلول أخطاء البرمجة، من المشكلة إلى الحل</h1>
+<p>شروحات عربية منظمة لتشخيص أخطاء البرمجة والإعدادات والوصول إلى خطوات عملية.</p>
+<a class="primary" href="{{ "guides/" | relURL }}">تصفح مكتبة الحلول</a>
+</section>
+<section class="section"><h2>أحدث الحلول</h2><div class="cards">
+{{ range first 6 (where (where site.RegularPages "Section" "errors") "Draft" false).ByDate.Reverse }}
+{{ partial "guide-card.html" . }}
+{{ end }}</div><p><a href="{{ "guides/" | relURL }}">عرض جميع الحلول ←</a></p></section>
 {{ end }}

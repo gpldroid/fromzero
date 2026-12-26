@@ -1,0 +1,6 @@
+<article class="guide-card" data-guide>
+{{ with .Params.language_stack }}<p class="tag">{{ . }}</p>{{ end }}
+<h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+{{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
+{{ with .Params.error_code }}<p class="error-code" dir="ltr">{{ . }}</p>{{ end }}
+</article>

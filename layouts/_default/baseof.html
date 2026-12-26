@@ -6,8 +6,10 @@
 </head><body>
 <header><nav aria-label="القائمة الرئيسية">
 <a href="{{ site.Home.RelPermalink }}">FromZero</a>
-<a href="{{ "errors/" | relURL }}">حلول الأخطاء</a>
+<a href="{{ "guides/" | relURL }}">مكتبة الحلول</a>
+<a href="{{ "errors/" | relURL }}">أرشيف الأخطاء</a>
 <a href="{{ "verification/" | relURL }}">منهجية التحقق</a>
 </nav></header>
 <main>{{ block "main" . }}{{ end }}</main>
+{{ if eq .Section "guides" }}<script defer src="{{ "js/guides.js" | relURL }}"></script>{{ end }}
 </body></html>
