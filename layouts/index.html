@@ -1,17 +1,11 @@
 {{ define "main" }}
-<section class="hero">
-<p class="eyebrow">مكتبة المطور العربي · FromZero</p>
-<h1>تعلم البرمجة وحل المشكلات، من الفكرة إلى التطبيق</h1>
-<p>أدلة عربية عملية تساعدك على فهم التقنيات، وبناء حلول متينة، والتقدم في رحلتك كمطور خطوة بخطوة.</p>
-<div class="hero-actions"><a class="primary" href="{{ "guides/" | relURL }}">تصفح مكتبة الحلول</a><a class="secondary" href="{{ "categories/" | relURL }}">تصفح حسب التقنية</a></div>
-</section>
-<section class="section"><div class="section-heading"><h2>تصفح حسب التقنية</h2><a href="{{ "categories/" | relURL }}">كل التصنيفات</a></div>
-<div class="cards">{{ with site.GetPage "section" "categories" }}{{ range first 4 .Pages.ByTitle }}
-<article class="guide-card"><h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ .Description }}</p></article>
-{{ end }}{{ end }}</div></section>
-<section class="section"><h2>أحدث الحلول</h2><div class="cards">{{ $errors := where (where site.RegularPages "Section" "errors") "Draft" false }}
-{{ $guides := where (where site.RegularPages "Section" "guides") "Draft" false }}
-{{ $all := union $errors $guides }}
-{{ range first 6 $all.ByDate.Reverse }}
-{{ partial "guide-card.html" . }}{{ end }}</div><p><a href="{{ "guides/" | relURL }}">عرض جميع الحلول ←</a></p></section>
-{{ end }}
+<section class="hero home-hero" aria-labelledby="home-title"><p class="eyebrow">مكتبة المطور العربي · FromZero</p><h1 id="home-title">من المشكلة إلى الحل</h1>
+<p>شروحات عربية منظمة لتشخيص أخطاء البرمجة والإعدادات والوصول إلى خطوات عملية. افهم سبب المشكلة، اختبر الحل، ثم تحقق من النتيجة بثقة.</p>
+<form class="home-search" action="{{ "guides/" | relURL }}" method="get" role="search"><label for="home-query">ما المشكلة أو التقنية التي تبحث عنها؟</label><div class="home-search-row"><input id="home-query" name="q" type="search" placeholder="مثال: Docker، خطأ CORS، اتصال PostgreSQL…" autocomplete="off"><button class="primary" type="submit">ابحث في الشروحات</button></div><p class="search-help">اكتب رسالة الخطأ أو اسم الأداة أو التقنية للوصول إلى الشروحات المرتبطة.</p></form>
+<div class="hero-actions"><a class="secondary" href="{{ "errors/" | relURL }}">استكشف الأخطاء الشائعة</a><a class="secondary" href="{{ "categories/" | relURL }}">جميع التصنيفات</a></div></section>
+<div class="home-layout"><div class="home-content">
+<section class="section" aria-labelledby="categories-title"><div class="section-heading"><div><p class="eyebrow">ابدأ من المجال الذي تعمل عليه</p><h2 id="categories-title">التصنيفات التقنية</h2></div><a href="{{ "categories/" | relURL }}">عرض الكل</a></div>
+<div class="cards category-cards">{{ range $slug, $pages := site.Taxonomies.categories }}{{ $termPage := site.GetPage (printf "/categories/%s" $slug) }}<article class="guide-card category-card"><p class="tag">تصنيف</p><h3><a href="{{ printf "categories/%s/" $slug | relURL }}">{{ if $termPage }}{{ $termPage.Title }}{{ else }}{{ $slug }}{{ end }}</a></h3>{{ with $termPage.Description }}<p>{{ . }}</p>{{ end }}<p class="category-count">{{ $pages.Count }} شرحاً</p></article>{{ end }}</div></section>
+<section class="section" aria-labelledby="latest-guides-title"><div class="section-heading"><div><p class="eyebrow">خطوات واضحة وأمثلة قابلة للتجربة</p><h2 id="latest-guides-title">أحدث الشروحات</h2></div><a href="{{ "guides/" | relURL }}">مكتبة الحلول كاملة</a></div>
+<div class="cards">{{ $errors := where (where site.RegularPages "Section" "errors") "Draft" false }}{{ $guides := where (where site.RegularPages "Section" "guides") "Draft" false }}{{ $all := union $errors $guides }}{{ range first 8 $all.ByDate.Reverse }}{{ partial "guide-card.html" . }}{{ end }}</div></section>
+</div>{{ partial "sidebar.html" (dict "Page" . "Mobile" false) }}</div>{{ end }}
