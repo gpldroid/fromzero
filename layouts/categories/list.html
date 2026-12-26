@@ -1,6 +1,6 @@
 {{ define "main" }}
 <section class="section">
-{{ if .IsSection }}
+{{ if .Parent.IsHome }}
 <h1>{{ .Title }}</h1>
 <p>{{ with .Description }}{{ . }}{{ else }}اختر التصنيف المناسب للوصول إلى الحلول التقنية.{{ end }}</p>
 <div class="cards">
