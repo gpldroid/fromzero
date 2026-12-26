@@ -1,16 +1,25 @@
 {{ define "main" }}
-<section class="section">
+<section class="section category-page">
 {{ if .Parent.IsHome }}
+<header class="page-heading">
+<p class="eyebrow">استكشف مكتبة FromZero</p>
 <h1>{{ .Title }}</h1>
-<p>{{ with .Description }}{{ . }}{{ else }}اختر التصنيف المناسب للوصول إلى الحلول التقنية.{{ end }}</p>
-<div class="cards">
+<p>{{ with .Description }}{{ . }}{{ else }}تصفح حلول البرمجة حسب اللغة والتقنية ومجال العمل.{{ end }}</p>
+</header>
+<div class="cards category-cards">
 {{ range .Pages.ByTitle }}
-<article class="guide-card"><h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2><p>{{ .Description }}</p><a href="{{ .RelPermalink }}">استعراض المقالات ←</a></article>
+<article class="guide-card category-card">
+<p class="tag">تصنيف تقني</p>
+<h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+<p>{{ .Description }}</p>
+<a class="category-link" href="{{ .RelPermalink }}">استعراض المقالات في هذا التصنيف ←</a>
+</article>
 {{ end }}
 </div>
 {{ else }}
 <p class="eyebrow"><a href="{{ "categories/" | relURL }}">التصنيفات التقنية</a></p>
-<h1>{{ .Title }}</h1><p>{{ .Description }}</p>
+<h1>{{ .Title }}</h1>
+<p>{{ .Description }}</p>
 {{ $matches := slice }}
 {{ range where site.RegularPages "Section" "errors" }}
   {{ if in $.Params.stacks .Params.language_stack }}
