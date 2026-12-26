@@ -1,6 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 112" role="img" aria-labelledby="title desc">
-<title id="title">FromZero</title><desc id="desc">FromZero developer knowledge logo</desc>
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#a78bfa"/></linearGradient><linearGradient id="t" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f0f9ff"/><stop offset="1" stop-color="#c4b5fd"/></linearGradient></defs>
-<g transform="translate(6 6)"><rect width="100" height="100" rx="28" fill="#101b30" stroke="#7dd3fc" stroke-opacity=".35" stroke-width="2"/><path d="M26 72V28h49v13H41v7h28v13H41v11z" fill="url(#g)"/><circle cx="75" cy="72" r="8" fill="#a78bfa"/><path d="M26 82h49" stroke="#7dd3fc" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/></g>
-<text x="128" y="73" fill="url(#t)" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="58" font-weight="800" letter-spacing="-2">FromZero</text>
+<title id="title">FromZero</title><desc id="desc">FromZero — من المشكلة إلى الحل</desc>
+<defs>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e0f2fe" stop-opacity=".9"/><stop offset=".48" stop-color="#38bdf8" stop-opacity=".32"/><stop offset="1" stop-color="#a78bfa" stop-opacity=".78"/></linearGradient>
+ <linearGradient id="zero" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fb7185"/><stop offset=".28" stop-color="#fb923c"/><stop offset=".56" stop-color="#4ade80"/><stop offset=".78" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+ <linearGradient id="word" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#7dd3fc"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+ <filter id="glow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<g transform="translate(5 5)">
+ <rect x="0" y="0" width="102" height="102" rx="27" fill="#0b1120" stroke="url(#glass)" stroke-width="2.4"/>
+ <path d="M27 22 51 9 75 22 89 47 89 65 75 82 51 95 27 82 13 65 13 47Z" fill="#101b30" fill-opacity=".7" stroke="url(#glass)" stroke-width="2.3"/>
+ <g fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)">
+  <path d="M16 39H29L35 45H42" stroke="#fb923c"/><path d="M13 53H29L35 53H42" stroke="#22d3ee"/><path d="M18 68H29L35 62H42" stroke="#fb7185"/>
+  <path d="M60 45H67L73 39H86" stroke="#4ade80"/><path d="M60 53H74H91" stroke="#22d3ee"/><path d="M60 62H68L74 68H84" stroke="#a78bfa"/>
+ </g>
+ <g fill="#0b1120" stroke-width="2" filter="url(#glow)"><circle cx="14" cy="39" r="3.2" stroke="#fb923c"/><circle cx="11" cy="53" r="3.2" stroke="#22d3ee"/><circle cx="16" cy="68" r="3.2" stroke="#fb7185"/><circle cx="88" cy="39" r="3.2" stroke="#4ade80"/><circle cx="93" cy="53" r="3.2" stroke="#22d3ee"/><circle cx="86" cy="68" r="3.2" stroke="#a78bfa"/></g>
+ <path d="M42 31C34 35 33 70 43 75C49 79 57 76 60 69C64 60 63 42 57 35C53 30 47 29 42 31Z" fill="none" stroke="url(#zero)" stroke-width="6.8" stroke-linecap="round" filter="url(#glow)"/>
+ <path d="M35 76 68 27" stroke="url(#zero)" stroke-width="5" stroke-linecap="round" filter="url(#glow)"/>
+</g>
+<text x="126" y="65" fill="#f8fbff" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="49" font-weight="800" letter-spacing="-2">From<tspan fill="url(#word)">Zero</tspan></text>
+<text x="129" y="92" fill="#94a3b8" font-family="Noto Sans Arabic,Tahoma,Arial,sans-serif" font-size="17" font-weight="600">من المشكلة إلى الحل</text>
 </svg>
