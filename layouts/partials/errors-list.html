@@ -1,0 +1,7 @@
+{{ $pages := where site.RegularPages "Section" "errors" }}
+{{ $pages = where $pages "Draft" false }}
+<ul>
+{{ range $pages.ByDate.Reverse }}
+<li><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Params.summary }}<p>{{ . }}</p>{{ end }}</li>
+{{ else }}<li>لا توجد حلول منشورة بعد.</li>{{ end }}
+</ul>

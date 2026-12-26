@@ -1,0 +1,16 @@
+{{ define "main" }}
+<article><h1>{{ .Title }}</h1>
+{{ if eq .Section "errors" }}
+<p>تاريخ النشر: <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></p>
+{{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
+<dl>
+{{ with .Params.language_stack }}<dt>اللغة أو التقنية</dt><dd>{{ . }}</dd>{{ end }}
+{{ with .Params.error_code }}<dt>رمز الخطأ</dt><dd><code>{{ . }}</code></dd>{{ end }}
+{{ with .Params.os_or_runtime }}<dt>النظام أو بيئة التشغيل</dt><dd>{{ . }}</dd>{{ end }}
+{{ with .Params.verified_versions }}<dt>الإصدارات المختبرة</dt><dd>{{ . }}</dd>{{ end }}
+</dl>
+{{ end }}
+{{ .Content }}
+{{ if eq .Section "errors" }}<p><a href="{{ "verification/" | relURL }}">منهجية التحقق من الأكواد</a></p>{{ end }}
+</article>
+{{ end }}

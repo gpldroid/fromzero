@@ -1,0 +1,27 @@
+backend:
+  name: github
+  repo: gpldroid/fromzero
+  branch: main
+  # بعد نشر الوسيط: أضف base_url بعنوانه الفعلي و auth_endpoint: auth
+media_folder: static/uploads
+public_folder: /fromzero/uploads
+locale: ar
+collections:
+  - name: errors
+    label: حلول الأخطاء
+    folder: content/errors
+    create: true
+    extension: md
+    format: frontmatter
+    slug: "{{slug}}"
+    fields:
+      - {label: العنوان, name: title, widget: string}
+      - {label: تاريخ النشر, name: date, widget: datetime}
+      - {label: آخر تعديل, name: lastmod, widget: datetime}
+      - {label: اللغة أو التقنية, name: language_stack, widget: string}
+      - {label: رمز الخطأ, name: error_code, widget: string, required: false}
+      - {label: النظام أو بيئة التشغيل, name: os_or_runtime, widget: string}
+      - {label: الإصدارات المختبرة, name: verified_versions, widget: string}
+      - {label: الملخص, name: summary, widget: text}
+      - {label: المحتوى, name: body, widget: markdown}
+      - {label: مسودة, name: draft, widget: boolean, default: true}

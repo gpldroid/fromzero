@@ -1,0 +1,5 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ .Content }}
+{{ if eq .Section "errors" }}{{ partial "errors-list.html" . }}{{ end }}
+{{ end }}
