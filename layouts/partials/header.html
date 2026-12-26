@@ -1,5 +1,5 @@
 <header class="site-header"><div class="header-inner">
 <a class="brand" href="{{ site.Home.RelPermalink }}" aria-label="FromZero — الصفحة الرئيسية"><img src="{{ "images/fromzero-logo.svg" | relURL }}" alt="FromZero" width="184" height="45"></a>
 <nav class="site-nav" aria-label="القائمة الرئيسية"><a href="{{ "guides/" | relURL }}">مكتبة الحلول</a><a href="{{ "categories/" | relURL }}">التصنيفات</a><a href="{{ "errors/" | relURL }}">الأخطاء</a><a href="{{ "about/" | relURL }}">عن الموقع</a><a href="{{ "contact/" | relURL }}">اتصل بنا</a></nav>
-<div class="header-actions">{{ partial "theme-toggle.html" . }}<details class="mobile-drawer"><summary aria-label="فتح قائمة التصفح">☰</summary><div class="mobile-drawer-panel">{{ partial "sidebar.html" (dict "Page" . "Mobile" true) }}</div></details></div>
+<div class="header-actions"><details class="mobile-drawer"><summary aria-label="فتح قائمة التصفح">☰</summary><div class="mobile-drawer-panel">{{ partial "sidebar.html" (dict "Page" . "Mobile" true) }}</div></details></div>
 </div></header>
