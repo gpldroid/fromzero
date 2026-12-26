@@ -22,6 +22,7 @@
 </dl>
 {{ end }}
 </header>
+{{ if eq .Section "errors" }}{{ partial "article-image.html" . }}{{ end }}
 {{ if and (eq .Section "errors") .TableOfContents }}
 <aside class="article-toc" aria-label="محتويات المقال">
 <h2>محتويات المقال</h2>
