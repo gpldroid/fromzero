@@ -1,0 +1,28 @@
+{{ define "main" }}
+<section class="section">
+{{ if .Parent.IsHome }}
+<h1>{{ .Title }}</h1>
+<p>{{ with .Description }}{{ . }}{{ else }}اختر التصنيف المناسب للوصول إلى الحلول التقنية.{{ end }}</p>
+<div class="cards">
+{{ range .Pages.ByTitle }}
+<article class="guide-card"><h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2><p>{{ .Description }}</p><a href="{{ .RelPermalink }}">استعراض المقالات ←</a></article>
+{{ end }}
+</div>
+{{ else }}
+<p class="eyebrow"><a href="{{ "categories/" | relURL }}">التصنيفات التقنية</a></p>
+<h1>{{ .Title }}</h1><p>{{ .Description }}</p>
+{{ $matches := slice }}
+{{ range where site.RegularPages "Section" "errors" }}
+  {{ if in $.Params.stacks .Params.language_stack }}
+    {{ $matches = $matches | append . }}
+  {{ end }}
+{{ end }}
+<p class="result-count">عدد المقالات: {{ len $matches }}</p>
+<div class="cards">
+{{ range $matches.ByDate.Reverse }}
+{{ partial "guide-card.html" . }}
+{{ else }}<p>لا توجد مقالات مرتبطة بهذا التصنيف حالياً.</p>{{ end }}
+</div>
+{{ end }}
+</section>
+{{ end }}

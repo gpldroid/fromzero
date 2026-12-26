@@ -1,6 +1,6 @@
 {{ define "main" }}
 <section class="section"><h1>{{ .Title }}</h1>
-<p>ابحث في حلول الأخطاء أو تصفح جميع المقالات المنشورة.</p>
+<p>ابحث في حلول الأخطاء أو تصفح جميع المقالات المنشورة. يمكنك أيضاً <a href="{{ "categories/" | relURL }}">التصفح حسب التقنية والتصنيف</a>.</p>
 <div class="search-panel" id="guide-search" hidden>
 <label for="guide-query">البحث في الحلول</label>
 <input type="search" id="guide-query" placeholder="اسم الخطأ أو التقنية" autocomplete="off">
