@@ -21,7 +21,8 @@
     count.textContent = "النتائج: " + visible + " من " + cards.length;
     empty.hidden = visible !== 0;
   };
-  input.value = new URLSearchParams(window.location.search).get("q") || "";\n  input.addEventListener("input", filter);
+  input.value = new URLSearchParams(window.location.search).get("q") || "";
+  input.addEventListener("input", filter);
   panel.hidden = false;
   filter();
 })();
