@@ -1,14 +1,15 @@
 {{ define "main" }}
+{{ $isArticle := or (eq .Section "errors") (eq .Section "guides") }}
 <nav class="breadcrumbs" aria-label="مسار التنقل">
 <a href="{{ site.Home.RelPermalink }}">الرئيسية</a><span aria-hidden="true">/</span>
-{{ if eq .Section "errors" }}<a href="{{ "errors/" | relURL }}">أرشيف الأخطاء</a><span aria-hidden="true">/</span>{{ end }}
+{{ if eq .Section "errors" }}<a href="{{ "errors/" | relURL }}">أرشيف الأخطاء</a><span aria-hidden="true">/</span>{{ else if eq .Section "guides" }}<a href="{{ "guides/" | relURL }}">مكتبة الحلول</a><span aria-hidden="true">/</span>{{ end }}
 <span aria-current="page">{{ .Title }}</span>
 </nav>
 <article class="article-shell">
 <header class="article-header">
-{{ if eq .Section "errors" }}<p class="eyebrow">دليل تقني موثّق</p>{{ end }}
+{{ if $isArticle }}<p class="eyebrow">دليل تقني عملي</p>{{ end }}
 <h1>{{ .Title }}</h1>
-{{ if eq .Section "errors" }}
+{{ if $isArticle }}
 <div class="article-meta">
 <span>بقلم <a href="{{ "about/" | relURL }}">{{ site.Params.author.name }}</a></span>
 <span aria-hidden="true">·</span>
@@ -20,27 +21,30 @@
 {{ with .Params.language_stack }}<div><dt>اللغة أو التقنية</dt><dd>{{ . }}</dd></div>{{ end }}
 {{ with .Params.error_code }}<div><dt>رمز الخطأ</dt><dd><code>{{ . }}</code></dd></div>{{ end }}
 {{ with .Params.os_or_runtime }}<div><dt>النظام أو بيئة التشغيل</dt><dd>{{ . }}</dd></div>{{ end }}
-{{ with .Params.verified_versions }}<div><dt>الإصدارات المختبرة</dt><dd>{{ . }}</dd></div>{{ end }}
+{{ with .Params.verified_versions }}<div><dt>حالة التحقق من الإصدارات</dt><dd>{{ . }}</dd></div>{{ end }}
 </dl>
 {{ end }}
 </header>
-{{ if eq .Section "errors" }}{{ partial "article-image.html" . }}{{ end }}
-{{ if and (eq .Section "errors") .TableOfContents }}
+{{ if $isArticle }}{{ partial "article-image.html" . }}{{ end }}
+{{ if and $isArticle .TableOfContents }}
 <aside class="article-toc" aria-label="محتويات المقال">
 <h2>محتويات المقال</h2>
 {{ .TableOfContents }}
 </aside>
 {{ end }}
 <div class="article-content">{{ .Content }}</div>
-{{ if eq .Section "errors" }}
+{{ if $isArticle }}
 <footer class="article-footer">
 <p class="article-author">كاتب المقال: <a href="{{ "about/" | relURL }}">{{ site.Params.author.name }}</a></p>
 <a class="secondary" href="{{ "verification/" | relURL }}">منهجية التحقق من الأكواد</a>
 </footer>
 {{ end }}
 </article>
-{{ if eq .Section "errors" }}
-{{ $related := where (where site.RegularPages "Section" "errors") "Params.language_stack" .Params.language_stack }}
+{{ if $isArticle }}
+{{ $errors := where site.RegularPages "Section" "errors" }}
+{{ $guides := where site.RegularPages "Section" "guides" }}
+{{ $all := union $errors $guides }}
+{{ $related := where $all "Params.language_stack" .Params.language_stack }}
 {{ $related = where $related "Permalink" "ne" .Permalink }}
 {{ $related = sort $related "Date" "desc" }}
 {{ with first 3 $related }}

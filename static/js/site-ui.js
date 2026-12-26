@@ -16,6 +16,11 @@
     });
   });
 
+  const contactSuccess = document.querySelector("[data-contact-success]");
+  if (contactSuccess && new URLSearchParams(window.location.search).get("sent") === "1") {
+    contactSuccess.hidden = false;
+  }
+
   const mobileMenu = document.querySelector(".mobile-menu");
   if (mobileMenu) {
     const summary = mobileMenu.querySelector("summary");
