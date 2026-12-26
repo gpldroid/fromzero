@@ -1,7 +1,7 @@
 {{ define "main" }}
 <nav class="breadcrumbs" aria-label="مسار التنقل">
 <a href="{{ site.Home.RelPermalink }}">الرئيسية</a><span aria-hidden="true">/</span>
-{{ if eq .Section "errors" }}<a href="{{ "errors/" | relURL }}">أرشيف الأخطاء</a><span aria-hidden="true">/</span>{{ end }}
+{{ if or (eq .Section "errors") (eq .Section "guides") }}<a href="{{ "errors/" | relURL }}">أرشيف الأخطاء</a><span aria-hidden="true">/</span>{{ else if eq .Section "guides" }}<a href="{{ "guides/" | relURL }}">مكتبة الحلول</a><span aria-hidden="true">/</span>{{ end }}
 <span aria-current="page">{{ .Title }}</span>
 </nav>
 <article class="article-shell">
@@ -24,8 +24,8 @@
 </dl>
 {{ end }}
 </header>
-{{ if eq .Section "errors" }}{{ partial "article-image.html" . }}{{ end }}
-{{ if and (eq .Section "errors") .TableOfContents }}
+{{ if or (eq .Section "errors") (eq .Section "guides") }}{{ partial "article-image.html" . }}{{ end }}
+{{ if and (or (eq .Section "errors") (eq .Section "guides")) .TableOfContents }}
 <aside class="article-toc" aria-label="محتويات المقال">
 <h2>محتويات المقال</h2>
 {{ .TableOfContents }}
@@ -40,7 +40,10 @@
 {{ end }}
 </article>
 {{ if eq .Section "errors" }}
-{{ $related := where (where site.RegularPages "Section" "errors") "Params.language_stack" .Params.language_stack }}
+{{ $errors := where site.RegularPages "Section" "errors" }}
+{{ $guides := where site.RegularPages "Section" "guides" }}
+{{ $all := union $errors $guides }}
+{{ $related := where $all "Params.language_stack" .Params.language_stack }}
 {{ $related = where $related "Permalink" "ne" .Permalink }}
 {{ $related = sort $related "Date" "desc" }}
 {{ with first 3 $related }}
