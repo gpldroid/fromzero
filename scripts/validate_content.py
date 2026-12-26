@@ -81,7 +81,7 @@ def main() -> int:
                     failures.append(f"{relative}: missing editorial section: {section}")
             if "batch: 2" not in match.group(1):
                 failures.append(f"{relative}: second-batch marker is missing")
-            if len([paragraph for paragraph in raw.split("\\n\\n") if len(paragraph.strip()) > 80]) < 8:
+            if len([paragraph for paragraph in raw.split("\n\n") if len(paragraph.strip()) > 80]) < 8:
                 failures.append(f"{relative}: article body is too short or lacks developed paragraphs")
             if any(marker in raw for marker in ("TODO", "write logic here", "add rest of code")):
                 failures.append(f"{relative}: placeholder text is not allowed")
