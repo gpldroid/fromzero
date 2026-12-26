@@ -10,6 +10,8 @@
 <h1>{{ .Title }}</h1>
 {{ if eq .Section "errors" }}
 <div class="article-meta">
+<span>بقلم <a href="{{ "about/" | relURL }}">{{ site.Params.author.name }}</a></span>
+<span aria-hidden="true">·</span>
 <time datetime="{{ .Date.Format "2006-01-02" }}">نُشر في {{ .Date.Format "2006-01-02" }}</time>
 {{ with .Params.language_stack }}<span class="meta-pill">{{ . }}</span>{{ end }}
 </div>
@@ -32,6 +34,7 @@
 <div class="article-content">{{ .Content }}</div>
 {{ if eq .Section "errors" }}
 <footer class="article-footer">
+<p class="article-author">كاتب المقال: <a href="{{ "about/" | relURL }}">{{ site.Params.author.name }}</a></p>
 <a class="secondary" href="{{ "verification/" | relURL }}">منهجية التحقق من الأكواد</a>
 </footer>
 {{ end }}
