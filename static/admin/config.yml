@@ -2,9 +2,9 @@ backend:
   name: github
   repo: gpldroid/fromzero
   branch: main
-  # بعد نشر الوسيط: أضف base_url بعنوانه الفعلي و auth_endpoint: auth
-media_folder: static/uploads
-public_folder: /fromzero/uploads
+  # أضف base_url و auth_endpoint بعد نشر OAuth proxy والتحقق من callback.
+media_folder: static/images/articles
+public_folder: /images/articles
 locale: ar
 collections:
   - name: errors
@@ -21,7 +21,10 @@ collections:
       - {label: اللغة أو التقنية, name: language_stack, widget: string}
       - {label: رمز الخطأ, name: error_code, widget: string, required: false}
       - {label: النظام أو بيئة التشغيل, name: os_or_runtime, widget: string}
-      - {label: الإصدارات المختبرة, name: verified_versions, widget: string}
+      - {label: الإصدارات المختبرة أو حالة التحقق, name: verified_versions, widget: string}
       - {label: الملخص, name: summary, widget: text}
+      - {label: صورة المقال, name: image, widget: image, required: false}
+      - {label: النص البديل للصورة, name: image_alt, widget: string, required: false}
+      - {label: وصف الصورة, name: image_caption, widget: string, required: false}
       - {label: المحتوى, name: body, widget: markdown}
       - {label: مسودة, name: draft, widget: boolean, default: true}
