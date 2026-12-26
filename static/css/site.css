@@ -250,3 +250,22 @@ pre code{padding:0;border:0;background:transparent;color:inherit}
 @media(prefers-reduced-motion:reduce){.skip-link{transition:none}}
 
 .header-inner>.brand{margin-inline-end:auto}
+
+/* Reduce compositing costs on mobile while preserving the dark theme. */
+@media (max-width:720px) {
+  body { background-attachment:scroll; }
+  body:before { position:absolute; }
+  .site-header, .hero, .guide-card, .search-panel,
+  article:not(.guide-card), .site-footer, .article-toc,
+  .mobile-tabbar, .scroll-control, .nav-links {
+    backdrop-filter:none;
+    -webkit-backdrop-filter:none;
+  }
+  .site-header, .mobile-tabbar { background:#0b1323; }
+  .ticker-track { animation:none; transform:none; }
+  .hero:before, .hero:after { filter:none; }
+  .guide-card { box-shadow:0 4px 14px rgba(0,0,0,.12); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .ticker-track { animation:none; transform:none; }
+}
