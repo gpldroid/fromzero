@@ -21,7 +21,10 @@
 <h1>{{ .Title }}</h1>
 <p>{{ .Description }}</p>
 {{ $matches := slice }}
-{{ range where site.RegularPages "Section" "errors" }}
+{{ $errors := where site.RegularPages "Section" "errors" }}
+{{ $guides := where site.RegularPages "Section" "guides" }}
+{{ $all := union $errors $guides }}
+{{ range $all }}
   {{ if in $.Params.stacks .Params.language_stack }}
     {{ $matches = $matches | append . }}
   {{ end }}
