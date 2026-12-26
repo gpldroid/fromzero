@@ -4,4 +4,5 @@
 <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
 {{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
 {{ with .Params.error_code }}<p class="error-code" dir="ltr">{{ . }}</p>{{ end }}
+<p class="card-author">بقلم {{ site.Params.author.name }}</p>
 </article>
