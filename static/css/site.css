@@ -158,3 +158,10 @@ pre code{padding:0;border:0;background:transparent;color:inherit}
  .pagination-next{text-align:right}
  .article-toc{padding:1rem}
 }
+
+/* Scoped navigation resets for breadcrumb and table-of-contents landmarks */
+.site-nav{width:min(var(--content),100%);margin-inline:auto}
+.breadcrumbs{min-height:0;display:flex;justify-content:flex-start;padding:0}
+.breadcrumbs a{padding:0;border:0;border-radius:0;background:transparent}
+.article-toc nav{min-height:0;display:block;width:auto;margin:0;padding:0}
+.article-toc nav a{display:inline;padding:0;border:0;border-radius:0;background:transparent}
