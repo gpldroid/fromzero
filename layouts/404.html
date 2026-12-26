@@ -1,0 +1,12 @@
+{{ define "main" }}
+<section class="hero not-found">
+<p class="eyebrow">404 · الصفحة غير موجودة</p>
+<h1>لم نعثر على هذه الصفحة</h1>
+<p>قد يكون الرابط قديماً أو أن الصفحة نُقلت. يمكنك العودة إلى الصفحة الرئيسية أو البحث في مكتبة الحلول.</p>
+<div class="hero-actions">
+<a class="primary" href="{{ site.Home.RelPermalink }}">العودة للرئيسية</a>
+<a class="secondary" href="{{ "guides/" | relURL }}">مكتبة الحلول</a>
+<a class="secondary" href="{{ "categories/" | relURL }}">التصنيفات</a>
+</div>
+</section>
+{{ end }}
