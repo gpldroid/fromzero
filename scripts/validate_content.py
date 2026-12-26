@@ -8,7 +8,7 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-CONTENT = ROOT / "content" / "errors"
+ARTICLE_DIRS = (ROOT / "content" / "errors", ROOT / "content" / "guides")
 CATEGORIES = ROOT / "content" / "categories"
 STATIC = ROOT / "static"
 HUGO_CONFIG = ROOT / "hugo.toml"
@@ -37,9 +37,12 @@ def valid_date(value: str) -> bool:
 
 def main() -> int:
     failures: list[str] = []
-    articles = sorted(p for p in CONTENT.glob("*.md") if p.name != "_index.md")
+    articles = sorted(p for folder in ARTICLE_DIRS for p in folder.glob("*.md") if p.name != "_index.md")
     if not articles:
-        failures.append("content/errors: no article markdown files found")
+        failures.append("content: no article markdown files found")
+    guide_articles = [p for p in (ROOT / "content" / "guides").glob("*.md") if p.name != "_index.md"]
+    if len(guide_articles) < 90:
+        failures.append(f"content/guides: expected at least 90 second-batch guides, found {len(guide_articles)}")
 
     config = HUGO_CONFIG.read_text(encoding="utf-8") if HUGO_CONFIG.is_file() else ""
     if not re.search(r'(?m)^\s*name\s*=\s*"عماد لمراني"\s*$', config):
@@ -115,6 +118,14 @@ def main() -> int:
         failures.append("layouts/partials/article-image.html: generated covers must use Arabic-aware wrapped typography")
     if "textLength=" in cover_markup or "lengthAdjust=" in cover_markup:
         failures.append("layouts/partials/article-image.html: avoid compressing Arabic cover titles horizontally")
+
+    contact_form = ROOT / "layouts" / "shortcodes" / "contact-form.html"
+    contact_markup = contact_form.read_text(encoding="utf-8") if contact_form.is_file() else ""
+    if "formsubmit.co/info@larache.xyz" not in contact_markup or "name=\"_honey\"" not in contact_markup:
+        failures.append("layouts/shortcodes/contact-form.html: configured contact form or honeypot is missing")
+    contact_page = ROOT / "content" / "contact.md"
+    if contact_page.is_file() and "info@larache.xyz" in contact_page.read_text(encoding="utf-8"):
+        failures.append("content/contact.md: receiving email must not be printed in page content")
 
     if (STATIC / "admin" / "index.html").exists() or (STATIC / "admin" / "config.yml").exists():
         failures.append("static/admin: CMS dashboard files must not be present")
