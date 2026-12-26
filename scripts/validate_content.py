@@ -10,9 +10,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content" / "errors"
 STATIC = ROOT / "static"
-FRONT_MATTER = re.compile(r"\\A---\\s*\\n(.*?)\\n---\\s*\\n", re.DOTALL)
+FRONT_MATTER = re.compile(r"\A---\s*\n(.*?)\n---\s*\n", re.DOTALL)
 FIELD = re.compile(
-    r"^(title|summary|image|image_alt|language_stack|verified_versions|date|lastmod):\\s*(.*?)\\s*$",
+    r"^(title|summary|image|image_alt|language_stack|verified_versions|date|lastmod):\s*(.*?)\s*$",
     re.MULTILINE,
 )
 
@@ -78,8 +78,8 @@ def main() -> int:
         failures.append("static/images/article-cover.svg: required fallback cover is missing")
 
     if failures:
-        print("\\n".join(f"FAIL: {item}" for item in failures))
-        print(f"\\n{len(failures)} validation error(s) across {len(articles)} article(s).")
+        print("\n".join(f"FAIL: {item}" for item in failures))
+        print(f"\n{len(failures)} validation error(s) across {len(articles)} article(s).")
         return 1
 
     print(f"Content validation passed: {len(articles)} articles; dates, local image paths, alt text, and fallback cover are valid.")
