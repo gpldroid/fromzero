@@ -4,6 +4,8 @@
 
 ## التشغيل المحلي
 
+المتطلبات الأساسية: Hugo Extended 0.145.0 وPython 3. لا يحتاج المشروع إلى Node.js أو npm أو حزم JavaScript لأن الموقع مبني بقوالب Hugo وCSS وJavaScript أصلي. الخط العربي Noto Sans Arabic يُحمّل من Google Fonts مع بدائل محلية عند تعذر الاتصال.
+
 ثبّت Hugo 0.145.0 ثم شغّل:
 
 ```bash
